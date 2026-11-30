@@ -1,0 +1,10 @@
+```
+  Detección : Logins web fallidos en la aplicación (Apache)
+  Fuente    : index=web  sourcetype=access_combined  (/var/log/apache2/access.log)
+  MITRE     : T1110 - Brute Force (contra formulario web)
+  Uso       : Panel 'Apache login' (timechart cada 5 min)
+```
+index=web sourcetype=access_combined
+    "POST /acceso.php?accion=login" "302"
+    "mensaje=" "error"
+| timechart span=5m count AS "Logins Web Fallidos"

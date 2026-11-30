@@ -1,0 +1,9 @@
+```
+  Detección : Intentos de autenticación SSH fallidos
+  Fuente    : index=security  sourcetype=linux_secure  (/var/log/auth.log)
+  MITRE     : T1110.001 - Brute Force: Password Guessing
+  Uso       : Panel 'SSH MONITOR' (timechart cada 5 min)
+```
+index=security sourcetype=linux_secure
+    ("Failed password" OR "authentication failure")
+| timechart span=5m count AS "Intentos SSH Fallidos"

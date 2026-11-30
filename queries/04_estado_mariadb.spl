@@ -1,0 +1,16 @@
+```
+  Detección : Estado del servicio MariaDB
+  Fuente    : index=database  sourcetype=mysql_error  (/var/log/mysql/error.log)
+  MITRE     : Disponibilidad - impacto potencial T1489 (Service Stop)
+  Uso       : Panel 'MARIADB STATUS' (último evento de ciclo de vida)
+```
+index=database sourcetype=mysql_error
+| eval estado = case(
+    like(_raw, "%ready for connections%"), "✅ ACTIVO",
+    like(_raw, "%Shutdown complete%"),     "🔴 APAGADO",
+    like(_raw, "%Aborting%"),              "🔴 CAÍDO",
+    1=1,                                   "DESCONOCIDO"
+  )
+| sort - _time
+| head 1
+| table estado

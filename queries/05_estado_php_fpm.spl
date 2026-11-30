@@ -1,0 +1,17 @@
+```
+  Detección : Estado del servicio PHP-FPM 8.3
+  Fuente    : index=web  sourcetype=php_error  (/var/log/php_error.log, /var/log/fpm.log)
+  MITRE     : Disponibilidad - impacto potencial T1489 (Service Stop)
+  Uso       : Panel 'Servicio PHP8.3' (último evento de ciclo de vida)
+```
+index=web sourcetype=php_error
+| eval estado = case(
+    like(_raw, "%ready to handle connections%"), "✅ PHP-FPM ACTIVO",
+    like(_raw, "%fpm is running%"),              "✅ PHP-FPM ACTIVO",
+    like(_raw, "%exiting, bye-bye%"),            "🔴 PHP-FPM DETENIDO",
+    like(_raw, "%Terminating%"),                 "🟡 PHP-FPM DETENIÉNDOSE",
+    1=1,                                         "DESCONOCIDO"
+  )
+| sort - _time
+| head 1
+| table estado

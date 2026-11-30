@@ -1,0 +1,15 @@
+```
+  Detección : Disponibilidad del Servidor A vía SNMP
+  Fuente    : index=security  sourcetype=snmp_alert  (/var/log/snmp_monitor.log)
+  MITRE     : Disponibilidad - impacto potencial T1499 (Endpoint Denial of Service)
+  Uso       : Panel 'SNMP STATUS' (último estado conocido)
+```
+index=security sourcetype=snmp_alert
+| eval estado = case(
+    like(_raw, "%ACTIVO%"),      "✅ SERVIDOR ACTIVO",
+    like(_raw, "%NO RESPONDE%"), "🔴 SERVIDOR CAÍDO",
+    1=1,                         "⚠️ ESTADO DESCONOCIDO"
+  )
+| sort - _time
+| head 1
+| table estado
